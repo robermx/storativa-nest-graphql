@@ -39,9 +39,15 @@ type AuthResponse {
 type Query {
   storativas: [Storativa!]!
   storativa(id: ID!): Storativa!
-  users: [User!]!
+  users(roles: [ValidRoles!] = []): [User!]!
   user(id: ID!): User!
   revalidateToken: AuthResponse!
+}
+
+enum ValidRoles {
+  user
+  superUser
+  admin
 }
 
 type Mutation {

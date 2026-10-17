@@ -19,7 +19,7 @@ export const CurrentUser = createParamDecorator(
       throw new InternalServerErrorException(
         'There is not user inside the request',
       );
-    if (Object.keys(roles).length === 0) return user;
+    if (roles.length === 0) return user;
 
     for (const role of user.roles) {
       // TODO: delete validRoles

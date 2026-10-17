@@ -4,6 +4,7 @@ import { User } from './entities/user.entity.js';
 // import { CreateUserInput } from './dto/create-user.input.js';
 // import { UpdateUserInput } from './dto/update-user.input.js';
 import { ParseObjectIdPipe } from '@nestjs/mongoose';
+import { ValidRolesArgs } from './dto/index.js';
 
 @Resolver(() => User)
 export class UsersResolver {
@@ -15,8 +16,10 @@ export class UsersResolver {
   // }
 
   @Query(() => [User], { name: 'users' })
-  findAll(): Promise<User[]> {
-    return this.usersService.findAll();
+  findAll(
+    @Args() validRoles: ValidRolesArgs,
+  ): Promise<User[]> {
+    return this.usersService.findAll(validRoles.roles);
   }
 
   @Query(() => User, { name: 'user' })
@@ -24,7 +27,7 @@ export class UsersResolver {
     @Args('id', { type: () => ID }, ParseObjectIdPipe) id: string,
   ): Promise<User> {
     // TODO: implement this
-    throw new Error('Not implemented yet')
+    throw new Error('Not implemented yet');
   }
 
   // @Mutation(() => User)

@@ -9,6 +9,8 @@ import bcrypt from 'bcryptjs';
 
 import { User } from './entities/user.entity.js';
 import { SignupInput } from '../auth/dto/index.js';
+import { ValidRoles } from '../auth/enums/valid-roles.enum.js';
+
 import { handleException } from '../common/helpers/handleException.js';
 import { CatchError } from '../common/interfaces/catch-error.interface.js';
 
@@ -31,8 +33,15 @@ export class UsersService {
     }
   }
 
-  async findAll(): Promise<User[]> {
-    return [];
+  async findAll(roles: ValidRoles[]): Promise<User[]> {
+    if (roles.length === 0) {
+      return this.userModel.find().exec();
+    }
+    return this.userModel
+      .find({
+        roles: { $in: roles } as any,
+      })
+      .exec();
   }
 
   /** Exclusive Method - Just for signin */
@@ -47,7 +56,10 @@ export class UsersService {
   }
 
   async findOneById(id: string): Promise<User> {
-    const user = await this.userModel.findById({ _id: id }).select('-password').exec();
+    const user = await this.userModel
+      .findById({ _id: id })
+      .select('-password')
+      .exec();
     if (!user) throw new NotFoundException(`User with id: ${id} not found`);
     return user;
   }
