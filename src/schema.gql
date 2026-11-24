@@ -29,6 +29,7 @@ type User {
   emailVerified: Boolean!
   roles: [String!]!
   isActive: Boolean!
+  lastUpdateBy: User
 }
 
 type AuthResponse {

@@ -1,12 +1,16 @@
-import { Resolver, Query, Mutation, Args, Int, ID } from '@nestjs/graphql';
+import { UseGuards } from '@nestjs/common';
+import { Resolver, Query, Mutation, Args, ID } from '@nestjs/graphql';
+import { ParseObjectIdPipe } from '@nestjs/mongoose';
+
+import { JwtAuthGuard } from '../auth/guards/jwt-guard.guard.js';
+import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
+import { ValidRoles } from '../auth/enums/valid-roles.enum.js';
 import { UsersService } from './users.service.js';
 import { User } from './entities/user.entity.js';
-// import { CreateUserInput } from './dto/create-user.input.js';
-// import { UpdateUserInput } from './dto/update-user.input.js';
-import { ParseObjectIdPipe } from '@nestjs/mongoose';
 import { ValidRolesArgs } from './dto/index.js';
 
 @Resolver(() => User)
+@UseGuards(JwtAuthGuard)
 export class UsersResolver {
   constructor(private readonly usersService: UsersService) {}
 
@@ -18,6 +22,7 @@ export class UsersResolver {
   @Query(() => [User], { name: 'users' })
   findAll(
     @Args() validRoles: ValidRolesArgs,
+    @CurrentUser([ValidRoles.admin, ValidRoles.superUser]) user: User,
   ): Promise<User[]> {
     return this.usersService.findAll(validRoles.roles);
   }
@@ -25,9 +30,9 @@ export class UsersResolver {
   @Query(() => User, { name: 'user' })
   findOne(
     @Args('id', { type: () => ID }, ParseObjectIdPipe) id: string,
+    @CurrentUser([ValidRoles.admin, ValidRoles.superUser]) user: User,
   ): Promise<User> {
-    // TODO: implement this
-    throw new Error('Not implemented yet');
+    return this.usersService.findOneById(id);
   }
 
   // @Mutation(() => User)
@@ -38,7 +43,8 @@ export class UsersResolver {
   @Mutation(() => User)
   blockUser(
     @Args('id', { type: () => ID }, ParseObjectIdPipe) id: string,
+    @CurrentUser([ValidRoles.admin]) currentUser: User,
   ): Promise<User> {
-    return this.usersService.block(id);
+    return this.usersService.block(id, currentUser);
   }
 }

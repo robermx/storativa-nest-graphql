@@ -1,6 +1,8 @@
 import {
   BadRequestException,
+  ConflictException,
   Injectable,
+  NotAcceptableException,
   NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
@@ -10,6 +12,7 @@ import bcrypt from 'bcryptjs';
 import { User } from './entities/user.entity.js';
 import { SignupInput } from '../auth/dto/index.js';
 import { ValidRoles } from '../auth/enums/valid-roles.enum.js';
+import { capitalizeFullName } from '../common/helpers/capitalize-full-name.js';
 
 import { handleException } from '../common/helpers/handleException.js';
 import { CatchError } from '../common/interfaces/catch-error.interface.js';
@@ -68,7 +71,41 @@ export class UsersService {
   //   return `This action updates a #${id} user`;
   // }
 
-  async block(id: string): Promise<User> {
-    throw new Error(`block method not implemented`);
+  async block(id: string, currentUser: User): Promise<User> {
+    const currentUserId = currentUser._id.toString();
+    const idToStr = id.toString();
+
+    if (currentUserId === idToStr)
+      throw new ConflictException(
+        `user ${capitalizeFullName(currentUser.fullName)} cannot be updated by himself`,
+      );
+
+    const user = await this.findOneById(id);
+
+    if (!user.isActive) {
+      throw new NotAcceptableException(
+        `User ${capitalizeFullName(user.fullName)} is already inactive`,
+      );
+    }
+
+    const userToBlock = await this.userModel
+      .findByIdAndUpdate(
+        user._id,
+        {
+          $set: {
+            isActive: false,
+            lastUpdateBy: currentUser._id,
+          },
+        },
+        { returnDocument: 'after' },
+      )
+      .populate('lastUpdateBy')
+      .exec();
+
+    if (!userToBlock) {
+      throw new NotFoundException(`User with id ${id} not found`);
+    }
+
+    return userToBlock;
   }
 }

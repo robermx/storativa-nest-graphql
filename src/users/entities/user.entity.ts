@@ -1,6 +1,6 @@
 import { ObjectType, Field, ID } from '@nestjs/graphql';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { Document } from 'mongoose';
+import { Document, Schema as MongooseSchema } from 'mongoose';
 
 export type Role = 'user' | 'superuser' | 'admin';
 
@@ -59,6 +59,11 @@ export class User extends Document {
   @Prop({ type: 'boolean', required: true, default: true })
   @Field(() => Boolean)
   isActive!: boolean;
+
+  // Last updated by [admin user]
+  @Prop({ type: MongooseSchema.Types.ObjectId, ref: 'User', default: null })
+  @Field(() => User, { nullable: true })
+  lastUpdateBy?: MongooseSchema.Types.ObjectId;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

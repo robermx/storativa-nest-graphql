@@ -12,12 +12,11 @@ import { capitalizeFullName } from '../../common/helpers/capitalize-full-name.js
 
 export const CurrentUser = createParamDecorator(
   (roles: ValidRoles[] = [], context: ExecutionContext) => {
-    console.log({ roles });
     const ctx = GqlExecutionContext.create(context);
     const user: User = ctx.getContext().req.user;
     if (!user)
       throw new InternalServerErrorException(
-        'There is not user inside the request',
+        'There was not user inside the request',
       );
     if (roles.length === 0) return user;
 
