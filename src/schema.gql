@@ -2,6 +2,23 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+type User {
+  id: ID!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  fullName: String!
+  email: String!
+  emailVerified: Boolean!
+  roles: [String!]!
+  isActive: Boolean!
+  lastUpdateBy: User
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
 type Storativa {
   id: ID!
   createdAt: DateTime!
@@ -15,34 +32,11 @@ type Storativa {
   timeToComplete: Int!
 }
 
-"""
-A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
-"""
-scalar DateTime
-
-type User {
-  id: ID!
-  createdAt: DateTime!
-  updatedAt: DateTime!
-  fullName: String!
-  email: String!
-  emailVerified: Boolean!
-  roles: [String!]!
-  isActive: Boolean!
-  lastUpdateBy: User
-}
-
-type AuthResponse {
-  token: String!
-  user: User!
-}
-
 type Query {
   storativas: [Storativa!]!
   storativa(id: ID!): Storativa!
   users(roles: [ValidRoles!] = []): [User!]!
   user(id: ID!): User!
-  revalidateToken: AuthResponse!
 }
 
 enum ValidRoles {
@@ -56,8 +50,6 @@ type Mutation {
   updateStorativa(updateStorativaInput: UpdateStorativaInput!): Storativa!
   removeStorativa(id: ID!): Storativa!
   blockUser(id: ID!): User!
-  signup(signupInput: SignupInput!): AuthResponse!
-  signIn(signinInput: SigninInput!): AuthResponse!
 }
 
 input CreateStorativaInput {
@@ -79,15 +71,4 @@ input UpdateStorativaInput {
   status: Int
   timeToComplete: Int
   id: ID!
-}
-
-input SignupInput {
-  fullName: String!
-  email: String!
-  password: String!
-}
-
-input SigninInput {
-  email: String!
-  password: String!
 }

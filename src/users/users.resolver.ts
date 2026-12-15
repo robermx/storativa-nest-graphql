@@ -1,8 +1,6 @@
-import { UseGuards } from '@nestjs/common';
 import { Resolver, Query, Mutation, Args, ID } from '@nestjs/graphql';
 import { ParseObjectIdPipe } from '@nestjs/mongoose';
 
-import { JwtAuthGuard } from '../auth/guards/jwt-guard.guard.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { ValidRoles } from '../auth/enums/valid-roles.enum.js';
 import { UsersService } from './users.service.js';
@@ -10,7 +8,6 @@ import { User } from './entities/user.entity.js';
 import { ValidRolesArgs } from './dto/index.js';
 
 @Resolver(() => User)
-@UseGuards(JwtAuthGuard)
 export class UsersResolver {
   constructor(private readonly usersService: UsersService) {}
 

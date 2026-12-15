@@ -1,30 +1,22 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule, ConfigService } from '@nestjs/config';
-import { PassportModule } from '@nestjs/passport';
-import { JwtModule } from '@nestjs/jwt';
+import { MongooseModule } from '@nestjs/mongoose';
 
 import { AuthService } from './auth.service.js';
-import { AuthResolver } from './auth.resolver.js';
 import { UsersModule } from '../users/users.module.js';
-import { JwtStrategy } from './strategies/jwt.strategy.js';
+import { SessionAuth } from './session-auth.provider.js';
+import { CredentialsService } from './credentials.service.js';
+import { AuthController } from './auth.controller.js';
+import { MongoSessionStore } from './mongo-session.store.js';
+import { AuthSession, AuthSessionSchema } from './auth-session.schema.js';
 
 @Module({
-  providers: [AuthResolver, AuthService, JwtStrategy],
-  exports: [JwtStrategy, PassportModule, JwtModule],
+  controllers: [AuthController],
+  providers: [AuthService, SessionAuth, CredentialsService, MongoSessionStore],
   imports: [
-    ConfigModule,
-    PassportModule.register({ defaultStrategy: 'jwt' }),
+    MongooseModule.forFeature([
+      { name: AuthSession.name, schema: AuthSessionSchema },
+    ]),
     UsersModule,
-    JwtModule.registerAsync({
-      imports: [ConfigModule],
-      inject: [ConfigService],
-      useFactory: (configService: ConfigService) => ({
-        secret: configService.get<string>('JWT_SECRET'),
-        signOptions: {
-          expiresIn: '4h',
-        },
-      }),
-    }),
   ],
 })
 export class AuthModule {}

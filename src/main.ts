@@ -4,7 +4,8 @@ import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-
+  // TODO: check frontend configuration
+  app.enableCsrfProtection();
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,

@@ -23,6 +23,7 @@ export class UsersService {
     @InjectModel(User.name)
     private readonly userModel: Model<User>,
   ) {}
+
   async create(signupInput: SignupInput): Promise<User> {
     try {
       const newUser = new this.userModel({
@@ -107,5 +108,31 @@ export class UsersService {
     }
 
     return userToBlock;
+  }
+
+  async findCredentials(email: string) {
+    const user = await this.userModel.findOne({ email }).exec();
+
+    if (!user) return null;
+
+    return { user, passwordHash: user.password };
+  }
+
+  async createWithPasswordHash(
+    signupInput: SignupInput,
+    passwordHash: string,
+  ): Promise<User> {
+    const newUser = new this.userModel({
+      ...signupInput,
+      password: passwordHash,
+    });
+
+    return newUser.save();
+  }
+
+  async updatePasswordHash(id: string, passwordHash: string): Promise<void> {
+    await this.userModel
+      .updateOne({ _id: id }, { $set: { password: passwordHash } })
+      .exec();
   }
 }
