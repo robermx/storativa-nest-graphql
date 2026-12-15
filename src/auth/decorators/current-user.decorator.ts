@@ -28,7 +28,7 @@ export const CurrentUser = createParamDecorator(
     }
 
     throw new ForbiddenException(
-      `User: ${capitalizeFullName(user.fullName)} needs a valid role [${roles}]`,
+      `User: ${capitalizeFullName(user.fullName)} needs a valid role [${roles.join(', ')}]`,
     );
   },
 );

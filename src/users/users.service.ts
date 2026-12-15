@@ -26,12 +26,10 @@ export class UsersService {
 
   async create(signupInput: SignupInput): Promise<User> {
     try {
-      const newUser = new this.userModel({
-        ...signupInput,
-        password: bcrypt.hashSync(signupInput.password),
-      });
-
-      return await newUser.save();
+      return await this.createWithPasswordHash(
+        signupInput,
+        bcrypt.hashSync(signupInput.password),
+      );
     } catch (error) {
       throw handleException(error as CatchError, 'UserService');
     }
@@ -123,7 +121,8 @@ export class UsersService {
     passwordHash: string,
   ): Promise<User> {
     const newUser = new this.userModel({
-      ...signupInput,
+      fullName: signupInput.fullName,
+      email: signupInput.email,
       password: passwordHash,
     });
 

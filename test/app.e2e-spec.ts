@@ -1,29 +1,45 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { INestApplication } from '@nestjs/common';
+import 'reflect-metadata';
+import type { INestApplication } from '@nestjs/common';
+import { SessionService, SignInService } from '@nestjs/authentication';
+import { Test } from '@nestjs/testing';
 import request from 'supertest';
-import { App } from 'supertest/types.js';
-import { AppModule } from './../src/app.module.js';
+import type { App } from 'supertest/types.js';
+import { afterAll, beforeAll, describe, it, vi } from 'vitest';
 
-describe('AppController (e2e)', () => {
+import { AuthController } from '../src/auth/auth.controller.js';
+import { CredentialsService } from '../src/auth/credentials.service.js';
+import { UsersService } from '../src/users/users.service.js';
+
+describe('POST /auth/sign-out', () => {
   let app: INestApplication<App>;
+  const signOut = vi.fn<SignInService['signOut']>();
 
-  beforeEach(async () => {
-    const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [AppModule],
+  beforeAll(async () => {
+    const module = await Test.createTestingModule({
+      controllers: [AuthController],
+      providers: [
+        { provide: SignInService, useValue: { signOut } },
+        { provide: CredentialsService, useValue: {} },
+        { provide: UsersService, useValue: {} },
+        { provide: SessionService, useValue: {} },
+      ],
     }).compile();
 
-    app = moduleFixture.createNestApplication();
+    app = module.createNestApplication();
     await app.init();
   });
 
-  it('/ (GET)', () => {
-    return request(app.getHttpServer())
-      .get('/')
-      .expect(200)
-      .expect('Hello World!');
+  afterAll(async () => {
+    await app?.close();
   });
 
-  afterEach(async () => {
-    await app.close();
+  it('returns 204 with an empty body for an active session', async () => {
+    signOut.mockResolvedValueOnce(true);
+    await request(app.getHttpServer()).post('/auth/sign-out').expect(204, '');
+  });
+
+  it('returns 401 for an inactive session', async () => {
+    signOut.mockResolvedValueOnce(false);
+    await request(app.getHttpServer()).post('/auth/sign-out').expect(401);
   });
 });
