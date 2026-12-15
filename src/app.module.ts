@@ -3,12 +3,7 @@ import { Module } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthenticationModule } from '@nestjs/authentication';
-import {
-  ThrottlerGuard,
-  ThrottlerModule,
-  minutes,
-  normalizeIp,
-} from '@nestjs/throttler';
+import { ThrottlerModule, minutes, normalizeIp } from '@nestjs/throttler';
 import { GraphQLModule } from '@nestjs/graphql';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ApolloDriver, type ApolloDriverConfig } from '@nestjs/apollo';
@@ -20,6 +15,7 @@ import { StorativasModule } from './storativas/storativas.module.js';
 import { envConfigurator } from './config/env.config.js';
 import { zodValidationSchema } from './config/zod.validation.js';
 import { UsersModule } from './users/users.module.js';
+import { AppThrottlerGuard } from './auth/app-throttler.guard.js';
 import { accountEmail } from './auth/account-email.js';
 
 @Module({
@@ -56,7 +52,9 @@ import { accountEmail } from './auth/account-email.js';
         name: 'account',
         ttl: minutes(15),
         limit: 5,
-        skipIf: (context) => !accountEmail(context.switchToHttp().getRequest()),
+        skipIf: (context) =>
+          context.getType() !== 'http' ||
+          !accountEmail(context.switchToHttp().getRequest()),
         getTracker: (req) => `${accountEmail(req)}|${normalizeIp(req.ip)}`,
       },
     ]),
@@ -64,7 +62,9 @@ import { accountEmail } from './auth/account-email.js';
       driver: ApolloDriver,
       playground: false,
       autoSchemaFile: join(process.cwd(), 'src/schema.gql'),
-      plugins: [ApolloServerPluginLandingPageLocalDefault()],
+      plugins: [
+        ApolloServerPluginLandingPageLocalDefault({ includeCookies: true }),
+      ],
       context: ({
         req,
         res,
@@ -83,6 +83,6 @@ import { accountEmail } from './auth/account-email.js';
     AuthModule,
   ],
   controllers: [],
-  providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
+  providers: [{ provide: APP_GUARD, useClass: AppThrottlerGuard }],
 })
 export class AppModule {}

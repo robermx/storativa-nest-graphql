@@ -41,7 +41,7 @@ type Query {
 
 enum ValidRoles {
   user
-  superUser
+  super
   admin
 }
 

@@ -19,7 +19,7 @@ export class UsersResolver {
   @Query(() => [User], { name: 'users' })
   findAll(
     @Args() validRoles: ValidRolesArgs,
-    @CurrentUser([ValidRoles.admin, ValidRoles.superUser]) _user: User,
+    @CurrentUser([ValidRoles.admin, ValidRoles.super]) _user: User,
   ): Promise<User[]> {
     return this.usersService.findAll(validRoles.roles);
   }
@@ -27,7 +27,7 @@ export class UsersResolver {
   @Query(() => User, { name: 'user' })
   findOne(
     @Args('id', { type: () => ID }, ParseObjectIdPipe) id: string,
-    @CurrentUser([ValidRoles.admin, ValidRoles.superUser]) _user: User,
+    @CurrentUser([ValidRoles.admin, ValidRoles.super]) _user: User,
   ): Promise<User> {
     return this.usersService.findOneById(id);
   }

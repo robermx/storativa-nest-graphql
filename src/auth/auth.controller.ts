@@ -66,7 +66,7 @@ export class AuthController {
   @HttpCode(204)
   async signOut() {
     if (!(await this.signInService.signOut())) {
-      throw new UnauthorizedException("There are not an active session");
+      throw new UnauthorizedException("There is not an active session");
     }
   }
 

@@ -2,7 +2,7 @@ import { registerEnumType } from '@nestjs/graphql';
 
 export enum ValidRoles {
   user = 'user',
-  superUser = 'superUser',
+  super = 'super',
   admin = 'admin',
 }
 
