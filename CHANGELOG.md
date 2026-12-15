@@ -1,5 +1,17 @@
 # Changelog
 
+# [0.3.0](https://github.com/robermx/storativa-nest-graphql/compare/v0.2.0...v0.3.0) (2026-12-15)
+
+### Bug Fixes
+
+* assigned user id to a storativa ([d3c67c2](https://github.com/robermx/storativa-nest-graphql/commit/d3c67c25edc662dcf64fbd0e47a3bde7180c63ac))
+* nest authentication settings updated ([f532e17](https://github.com/robermx/storativa-nest-graphql/commit/f532e176295a38a8b2319bc006f43035d97fd3a3))
+* project dependencies updated ([5717cc8](https://github.com/robermx/storativa-nest-graphql/commit/5717cc895fb7a7657722688e45ab22602193c882))
+
+### Features
+
+* user authentication and authorization config ([c12cf1b](https://github.com/robermx/storativa-nest-graphql/commit/c12cf1bffe6b593eb5071c57c22dc5da39dcdc62))
+
 # [0.2.0](https://github.com/robermx/storativa-nest-graphql/compare/v0.1.0...v0.2.0) (2026-10-16)
 
 ### Bug Fixes
