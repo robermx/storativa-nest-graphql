@@ -8,4 +8,7 @@ export const zodValidationSchema = z.object({
   MONGODB_DATABASE: z.string(),
   MONGODB_PORT: z.string(),
   MONGODB_URI: z.string(),
+  RESEND_API_KEY: z.string().trim().min(1),
+  RESEND_FROM_EMAIL: z.email(),
+  RESEND_FROM_NAME: z.string().trim().min(1),
 });

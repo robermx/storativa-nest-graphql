@@ -23,7 +23,7 @@
     "release": "release-it"
   },
   "dependencies": {
-    "@apollo/server": "^5.5.1",
+    "@apollo/server": "^5.5.4",
     "@as-integrations/express5": "^1.1.2",
     "@nestjs/apollo": "^14.2.2",
     "@nestjs/authentication": "^1.0.0",
@@ -39,6 +39,7 @@
     "graphql": "^16.14.2",
     "mongoose": "^9.13.5",
     "reflect-metadata": "^0.2.2",
+    "resend": "^6.45.0",
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
