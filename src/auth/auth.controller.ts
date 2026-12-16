@@ -15,6 +15,7 @@ import {
   CurrentSession,
   CurrentUser,
   EmailVerificationService,
+  PasswordResetService,
   Public,
   type SessionRecord,
   SessionService,
@@ -23,8 +24,14 @@ import {
 
 import { User } from '../users/entities/user.entity.js';
 import { UsersService } from '../users/users.service.js';
-import { SigninInput, SignupInput, VerifyEmailInput } from './dto/index.js';
 import { CredentialsService } from './services/credentials.service.js';
+import {
+  SigninInput,
+  SignupInput,
+  VerifyEmailInput,
+  ForgotPasswordInput,
+  ResetPasswordInput,
+} from './dto/index.js';
 
 @Controller('auth')
 export class AuthController {
@@ -34,8 +41,10 @@ export class AuthController {
     private readonly usersService: UsersService,
     private readonly sessionService: SessionService,
     private readonly emailVerificationService: EmailVerificationService,
+    private readonly passwordResetService: PasswordResetService,
   ) {}
 
+  //? Register a new user and send a verification email
   @Public()
   @SkipThrottle({ account: true })
   @Throttle({ default: { limit: 10, ttl: hours(1) } })
@@ -47,6 +56,7 @@ export class AuthController {
     return this.usersService.findOneById(user.id);
   }
 
+  //? From current user email - Verify an existing email
   @Public()
   @SkipThrottle({ account: true })
   @Throttle({ default: { limit: 10, ttl: minutes(15) } })
@@ -64,6 +74,7 @@ export class AuthController {
     };
   }
 
+  //? Resend email verification
   @SkipThrottle({ account: true })
   @Throttle({ default: { limit: 3, ttl: minutes(15) } })
   @Post('resend-verification')
@@ -80,6 +91,44 @@ export class AuthController {
     };
   }
 
+  //? Send an email - Forgot password
+  @Public()
+  @Throttle({
+    default: { limit: 10, ttl: minutes(15) },
+    account: { limit: 3, ttl: minutes(15) },
+  })
+  @Post('forgot-password')
+  @HttpCode(202)
+  forgotPassword(@Body() input: ForgotPasswordInput) {
+    this.passwordResetService.request(input.email);
+
+    return {
+      message: 'If the account exists, you will receive a password reset link.',
+    };
+  }
+
+  //? From current user email - Reset password
+  @Public()
+  @SkipThrottle({ account: true })
+  @Throttle({ default: { limit: 10, ttl: minutes(15) } })
+  @Post('reset-password')
+  @HttpCode(200)
+  async resetPassword(@Body() input: ResetPasswordInput) {
+    const result = await this.passwordResetService.reset(
+      input.token,
+      input.password,
+    );
+
+    if (!result) {
+      throw new BadRequestException('Invalid or expired password reset token');
+    }
+
+    return {
+      message: 'Password reset successfully',
+    };
+  }
+
+  //? Login Storativa
   @Public()
   @Throttle({
     default: { limit: 30, ttl: minutes(15) },
@@ -98,6 +147,7 @@ export class AuthController {
     return this.usersService.findOneById(user.id);
   }
 
+  //? Logout current session
   @Public()
   @Post('sign-out')
   @HttpCode(204)
@@ -107,12 +157,14 @@ export class AuthController {
     }
   }
 
+  //? Logout all session
   @Post('sign-out-everywhere')
   @HttpCode(204)
   async signOutEverywhere(@CurrentUser('id') userId: string) {
     await this.signInService.signOutEverywhere(userId);
   }
 
+  //? Obtain all sessions
   @Get('sessions')
   async listSessions(
     @CurrentUser('id') userId: string,
@@ -129,6 +181,7 @@ export class AuthController {
     }));
   }
 
+  //? Ger status of current user session
   @Get('me')
   getCurrentUser(@CurrentUser() user: User) {
     return user;

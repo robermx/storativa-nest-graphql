@@ -8,6 +8,7 @@ import { SessionAuth } from './sessions/session-auth.provider.js';
 import { CredentialsService } from './services/credentials.service.js';
 import { AuthController } from './auth.controller.js';
 import { StorativaEmailVerificationHandler } from './handlers/email-verification.handler.js';
+import { StorativaPasswordResetHandler } from './handlers/password-reset.handler.js';
 import { MongoEmailTokenStore } from './tokens/mongo-email-token.store.js';
 import { MongoSessionStore } from './sessions/mongo-session.store.js';
 import { EmailToken, EmailTokenSchema } from './tokens/email-token.schema.js';
@@ -26,6 +27,7 @@ import {
     MongoSessionStore,
     MongoEmailTokenStore,
     StorativaEmailVerificationHandler,
+    StorativaPasswordResetHandler,
   ],
   imports: [
     MongooseModule.forFeature([

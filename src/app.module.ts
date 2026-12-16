@@ -50,6 +50,10 @@ import { accountEmail } from './auth/helpers/account-email.js';
           url: `${configService.getOrThrow<string>('FRONTEND_URL')}/verify-email`,
           ttl: '24h',
         },
+        passwordReset: {
+          url: `${configService.getOrThrow<string>('FRONTEND_URL')}/reset-password`,
+          ttl: '1h',
+        },
       }),
     }),
     ThrottlerModule.forRoot([
