@@ -1,5 +1,19 @@
 # Changelog
 
+# [null](https://github.com/robermx/storativa-nest-graphql/compare/v0.3.0...vnull) (2026-12-16)
+
+### Bug Fixes
+
+* auth refactor and mail verification handler ([ac2edbf](https://github.com/robermx/storativa-nest-graphql/commit/ac2edbf738a57894ff0a527c15cb7b1c98a68b01))
+* env configuration updated ([c0a8df5](https://github.com/robermx/storativa-nest-graphql/commit/c0a8df572d4dd8100f1e6f43a725460457f76d18))
+
+### Features
+
+* graph ql auth cookies ([8f4a8f9](https://github.com/robermx/storativa-nest-graphql/commit/8f4a8f944c203e50f5243983d2279f3c8541151c))
+* mail verification from resend ([bdd3b64](https://github.com/robermx/storativa-nest-graphql/commit/bdd3b64ea185c74091fbc84950217fb92473100e))
+* resend email verification added ([cf156cf](https://github.com/robermx/storativa-nest-graphql/commit/cf156cfeea0ec6b5538af753a71c86d972ed51e8))
+* verifying resend email ([80016e9](https://github.com/robermx/storativa-nest-graphql/commit/80016e99e96716dbce2e7e7d9095223558036567))
+
 # [0.3.0](https://github.com/robermx/storativa-nest-graphql/compare/v0.2.0...v0.3.0) (2026-12-15)
 
 ### Bug Fixes
