@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -13,6 +14,7 @@ import { SkipThrottle, Throttle, hours, minutes } from '@nestjs/throttler';
 import {
   CurrentSession,
   CurrentUser,
+  EmailVerificationService,
   Public,
   type SessionRecord,
   SessionService,
@@ -21,7 +23,7 @@ import {
 
 import { User } from '../users/entities/user.entity.js';
 import { UsersService } from '../users/users.service.js';
-import { SigninInput, SignupInput } from './dto/index.js';
+import { SigninInput, SignupInput, VerifyEmailInput } from './dto/index.js';
 import { CredentialsService } from './services/credentials.service.js';
 
 @Controller('auth')
@@ -31,6 +33,7 @@ export class AuthController {
     private readonly signInService: SignInService,
     private readonly usersService: UsersService,
     private readonly sessionService: SessionService,
+    private readonly emailVerificationService: EmailVerificationService,
   ) {}
 
   @Public()
@@ -39,8 +42,26 @@ export class AuthController {
   @Post('sign-up')
   async signUp(@Body() input: SignupInput) {
     const user = await this.credentialsService.register(input);
+    await this.emailVerificationService.send(user);
     await this.signInService.signIn(user.id, { method: 'password' });
     return this.usersService.findOneById(user.id);
+  }
+
+  @Public()
+  @SkipThrottle({ account: true })
+  @Throttle({ default: { limit: 10, ttl: minutes(15) } })
+  @Post('verify-email')
+  @HttpCode(200)
+  async verifyEmail(@Body() input: VerifyEmailInput) {
+    const result = await this.emailVerificationService.verify(input.token);
+
+    if (!result) {
+      throw new BadRequestException('Invalid or expired verification token');
+    }
+
+    return {
+      message: 'Email verified successfully',
+    };
   }
 
   @Public()
@@ -66,7 +87,7 @@ export class AuthController {
   @HttpCode(204)
   async signOut() {
     if (!(await this.signInService.signOut())) {
-      throw new UnauthorizedException("There is not an active session");
+      throw new UnauthorizedException('There is not an active session');
     }
   }
 

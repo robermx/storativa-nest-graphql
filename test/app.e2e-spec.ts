@@ -1,6 +1,10 @@
 import 'reflect-metadata';
 import type { INestApplication } from '@nestjs/common';
-import { SessionService, SignInService } from '@nestjs/authentication';
+import {
+  EmailVerificationService,
+  SessionService,
+  SignInService,
+} from '@nestjs/authentication';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import type { App } from 'supertest/types.js';
@@ -22,6 +26,10 @@ describe('POST /auth/sign-out', () => {
         { provide: CredentialsService, useValue: {} },
         { provide: UsersService, useValue: {} },
         { provide: SessionService, useValue: {} },
+        {
+          provide: EmailVerificationService,
+          useValue: { send: vi.fn() },
+        },
       ],
     }).compile();
 
