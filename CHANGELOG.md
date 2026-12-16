@@ -1,5 +1,13 @@
 # Changelog
 
+# [1.0.0](https://github.com/robermx/storativa-nest-graphql/compare/v0.4.0...v1.0.0) (2026-12-16)
+
+### Features
+
+* change password with current sesion ([9d38de3](https://github.com/robermx/storativa-nest-graphql/commit/9d38de3f62ade34440025e19e47209166679be2e))
+* forgot and reset password functionality ([00fe8fe](https://github.com/robermx/storativa-nest-graphql/commit/00fe8fe952f094431a3c9738066d2b93e3476d80))
+* token persist stored at mongo db ([e098ae0](https://github.com/robermx/storativa-nest-graphql/commit/e098ae0fb000f08067cca09f2c94b2ad439f1bec))
+
 # [null](https://github.com/robermx/storativa-nest-graphql/compare/v0.3.0...vnull) (2026-12-16)
 
 ### Bug Fixes
