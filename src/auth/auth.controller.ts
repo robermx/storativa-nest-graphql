@@ -22,7 +22,7 @@ import {
 import { User } from '../users/entities/user.entity.js';
 import { UsersService } from '../users/users.service.js';
 import { SigninInput, SignupInput } from './dto/index.js';
-import { CredentialsService } from './credentials.service.js';
+import { CredentialsService } from './services/credentials.service.js';
 
 @Controller('auth')
 export class AuthController {

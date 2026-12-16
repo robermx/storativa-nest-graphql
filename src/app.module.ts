@@ -14,8 +14,8 @@ import { AuthModule } from './auth/auth.module.js';
 import { StorativasModule } from './storativas/storativas.module.js';
 import { zodValidationSchema } from './config/zod.validation.js';
 import { UsersModule } from './users/users.module.js';
-import { AppThrottlerGuard } from './auth/app-throttler.guard.js';
-import { accountEmail } from './auth/account-email.js';
+import { AppThrottlerGuard } from './auth/guards/app-throttler.guard.js';
+import { accountEmail } from './auth/helpers/account-email.js';
 
 @Module({
   imports: [

@@ -2,8 +2,8 @@ import { ConflictException, Injectable } from '@nestjs/common';
 import { PasswordHasher } from '@nestjs/authentication';
 import bcrypt from 'bcryptjs';
 
-import { UsersService } from '../users/users.service.js';
-import { SignupInput, SigninInput } from './dto/index.js';
+import { UsersService } from '../../users/users.service.js';
+import { SignupInput, SigninInput } from '../dto/index.js';
 
 @Injectable()
 export class CredentialsService {

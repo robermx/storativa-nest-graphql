@@ -7,7 +7,7 @@ import type { App } from 'supertest/types.js';
 import { afterAll, beforeAll, describe, it, vi } from 'vitest';
 
 import { AuthController } from '../src/auth/auth.controller.js';
-import { CredentialsService } from '../src/auth/credentials.service.js';
+import { CredentialsService } from '../src/auth/services/credentials.service.js';
 import { UsersService } from '../src/users/users.service.js';
 
 describe('POST /auth/sign-out', () => {

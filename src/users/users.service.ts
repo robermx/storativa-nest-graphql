@@ -134,4 +134,12 @@ export class UsersService {
       .updateOne({ _id: id }, { $set: { password: passwordHash } })
       .exec();
   }
+
+  async markEmailVerified(userId: string, email: string): Promise<boolean> {
+    const result = await this.userModel
+      .updateOne({ _id: userId, email }, { $set: { emailVerified: true } })
+      .exec();
+
+    return result.matchedCount === 1;
+  }
 }
