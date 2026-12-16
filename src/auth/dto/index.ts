@@ -3,3 +3,4 @@ export { SigninInput } from './inputs/signin.input.js';
 export { VerifyEmailInput } from './inputs/verify-email.input.js';
 export { ForgotPasswordInput } from './inputs/forgot-password.input.js';
 export { ResetPasswordInput } from './inputs/reset-password.input.js';
+export { ChangePasswordInput } from './inputs/change-password.input.js';

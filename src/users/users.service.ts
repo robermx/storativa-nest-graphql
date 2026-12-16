@@ -129,10 +129,24 @@ export class UsersService {
     return newUser.save();
   }
 
-  async updatePasswordHash(id: string, passwordHash: string): Promise<void> {
-    await this.userModel
-      .updateOne({ _id: id }, { $set: { password: passwordHash } })
+  async updatePasswordHash(
+    id: string,
+    passwordHash: string,
+    currentHash?: string,
+  ): Promise<void> {
+    const result = await this.userModel
+      .updateOne(
+        {
+          _id: id,
+          ...(currentHash !== undefined && { password: currentHash }),
+        },
+        { $set: { password: passwordHash } },
+      )
       .exec();
+
+    if (!result.matchedCount) {
+      throw new ConflictException('Password could not be updated');
+    }
   }
 
   async markEmailVerified(userId: string, email: string): Promise<boolean> {

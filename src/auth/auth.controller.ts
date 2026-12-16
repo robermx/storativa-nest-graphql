@@ -31,6 +31,7 @@ import {
   VerifyEmailInput,
   ForgotPasswordInput,
   ResetPasswordInput,
+  ChangePasswordInput,
 } from './dto/index.js';
 
 @Controller('auth')
@@ -88,6 +89,24 @@ export class AuthController {
 
     return {
       message: 'Verification email sent successfully',
+    };
+  }
+
+  //? Curren user authenticated - Change password
+  @SkipThrottle({ account: true })
+  @Throttle({ default: { limit: 5, ttl: minutes(15) } })
+  @Post('change-password')
+  @HttpCode(200)
+  async changePassword(
+    @CurrentUser() user: User,
+    @Body() input: ChangePasswordInput,
+  ) {
+    await this.credentialsService.changePassword(user.email, input);
+
+    await this.signInService.signOutEverywhere(user.id);
+
+    return {
+      message: 'Password changed successfully. Please sign in again.',
     };
   }
 
