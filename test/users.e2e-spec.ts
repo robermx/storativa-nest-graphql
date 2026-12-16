@@ -18,7 +18,12 @@ import { UsersResolver } from '../src/users/users.resolver.js';
 import { UsersService } from '../src/users/users.service.js';
 
 it('lists users for an admin and enforces the GraphQL request limit', async () => {
-  const admin = { id: 'test-admin', roles: ['admin'], isActive: true };
+  const admin = {
+    id: 'test-admin',
+    roles: ['admin'],
+    isActive: true,
+    emailVerified: true,
+  };
   const findAll = vi.fn().mockResolvedValue([{ fullName: 'Test User' }]);
   const module = await Test.createTestingModule({
     imports: [

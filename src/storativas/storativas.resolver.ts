@@ -1,11 +1,13 @@
 import { Resolver, Query, Mutation, Args, ID } from '@nestjs/graphql';
 import { ParseObjectIdPipe } from '@nestjs/mongoose';
+import { Authenticate } from '@nestjs/authentication';
 
 import { StorativasService } from './storativas.service.js';
 import { Storativa } from './entities/storativa.entity.js';
 import { CreateStorativaInput, UpdateStorativaInput } from './dto/index.js';
 
 @Resolver(() => Storativa)
+@Authenticate({ verifiedEmail: true })
 export class StorativasResolver {
   constructor(private readonly storativasService: StorativasService) {}
 

@@ -1,5 +1,6 @@
 import { Resolver, Query, Mutation, Args, ID } from '@nestjs/graphql';
 import { ParseObjectIdPipe } from '@nestjs/mongoose';
+import { Authenticate } from '@nestjs/authentication';
 
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { ValidRoles } from '../auth/enums/valid-roles.enum.js';
@@ -8,6 +9,7 @@ import { User } from './entities/user.entity.js';
 import { ValidRolesArgs } from './dto/index.js';
 
 @Resolver(() => User)
+@Authenticate({ verifiedEmail: true })
 export class UsersResolver {
   constructor(private readonly usersService: UsersService) {}
 
