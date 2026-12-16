@@ -64,6 +64,22 @@ export class AuthController {
     };
   }
 
+  @SkipThrottle({ account: true })
+  @Throttle({ default: { limit: 3, ttl: minutes(15) } })
+  @Post('resend-verification')
+  @HttpCode(200)
+  async resendVerification(@CurrentUser() user: User) {
+    if (user.emailVerified) {
+      throw new BadRequestException('Email is already verified');
+    }
+
+    await this.emailVerificationService.send(user);
+
+    return {
+      message: 'Verification email sent successfully',
+    };
+  }
+
   @Public()
   @Throttle({
     default: { limit: 30, ttl: minutes(15) },
