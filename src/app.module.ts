@@ -12,7 +12,6 @@ import { join } from 'path';
 
 import { AuthModule } from './auth/auth.module.js';
 import { StorativasModule } from './storativas/storativas.module.js';
-import { envConfigurator } from './config/env.config.js';
 import { zodValidationSchema } from './config/zod.validation.js';
 import { UsersModule } from './users/users.module.js';
 import { AppThrottlerGuard } from './auth/app-throttler.guard.js';
@@ -22,29 +21,36 @@ import { accountEmail } from './auth/account-email.js';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      load: [envConfigurator],
       validationSchema: zodValidationSchema,
     }),
     MongooseModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => {
-        const uri = configService.get<string>('MONGODB_URI');
-        const port = configService.get<string>('MONGODB_PORT');
+        const uri = configService.getOrThrow<string>('MONGODB_URI');
+        const port = configService.getOrThrow<number>('MONGODB_PORT');
         return {
           uri: `${uri}:${port}`,
-          dbName: configService.get<string>('MONGODB_DATABASE'),
+          dbName: configService.getOrThrow<string>('MONGODB_DATABASE'),
         };
       },
     }),
-    AuthenticationModule.forRoot({
-      session: {
-        absoluteTtl: '14d',
-        idleTtl: '3d',
-        metadata: (request) => ({
-          userAgent: request.headers['user-agent'] ?? 'unknown',
-        }),
-      },
+    AuthenticationModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        session: {
+          absoluteTtl: '14d',
+          idleTtl: '3d',
+          metadata: (request) => ({
+            userAgent: request.headers['user-agent'] ?? 'unknown',
+          }),
+        },
+        emailVerification: {
+          url: `${configService.getOrThrow<string>('FRONTEND_URL')}/verify-email`,
+          ttl: '24h',
+        },
+      }),
     }),
     ThrottlerModule.forRoot([
       { name: 'default', ttl: minutes(1), limit: 100 },
