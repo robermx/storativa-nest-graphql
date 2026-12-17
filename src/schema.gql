@@ -26,10 +26,22 @@ type Storativa {
   title: String!
   author: String!
   centralIdea: String!
-  basedDate: String!
-  language: String!
-  status: Int!
+  storyStartDate: String!
+  language: StorativaLanguage!
+  status: StorativaStatus!
   timeToComplete: Int!
+}
+
+enum StorativaLanguage {
+  ES
+  EN
+}
+
+enum StorativaStatus {
+  DRAFT
+  IN_PROGRESS
+  COMPLETED
+  ARCHIVED
 }
 
 type Query {
@@ -56,9 +68,9 @@ input CreateStorativaInput {
   title: String!
   author: String!
   centralIdea: String!
-  basedDate: String!
-  language: String!
-  status: Int!
+  storyStartDate: String!
+  language: StorativaLanguage!
+  status: StorativaStatus! = DRAFT
   timeToComplete: Int!
 }
 
@@ -66,9 +78,9 @@ input UpdateStorativaInput {
   title: String
   author: String
   centralIdea: String
-  basedDate: String
-  language: String
-  status: Int
+  storyStartDate: String
+  language: StorativaLanguage
+  status: StorativaStatus
   timeToComplete: Int
   id: ID!
 }

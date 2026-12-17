@@ -1,55 +1,65 @@
-import { InputType, Int, Field } from '@nestjs/graphql';
+import { Field, InputType, Int } from '@nestjs/graphql';
+import { Transform, type TransformFnParams } from 'class-transformer';
 import {
-  IsIn,
+  IsDateString,
+  IsEnum,
+  IsInt,
   IsNotEmpty,
-  IsNumber,
   IsPositive,
   IsString,
+  Matches,
   MaxLength,
 } from 'class-validator';
-import { Transform } from 'class-transformer';
+
+import { StorativaLanguage } from '../../enums/storativa-language.enum.js';
+import { StorativaStatus } from '../../enums/storativa-status.enum.js';
+
+function trimText({ value }: TransformFnParams) {
+  return typeof value === 'string' ? value.trim() : value;
+}
 
 @InputType()
 export class CreateStorativaInput {
-  @IsNotEmpty()
+  @Transform(trimText)
   @IsString()
-  @Transform(({ value }) => value.toLowerCase())
+  @IsNotEmpty()
+  @MaxLength(150)
   @Field(() => String)
   title!: string;
 
-  @IsNotEmpty()
+  @Transform(trimText)
   @IsString()
-  @Transform(({ value }) => value.toLowerCase())
+  @IsNotEmpty()
+  @MaxLength(100)
   @Field(() => String)
   author!: string;
 
-  @IsNotEmpty()
+  @Transform(trimText)
   @IsString()
-  @Transform(({ value }) => value.toLowerCase())
+  @IsNotEmpty()
+  @MaxLength(2000)
   @Field(() => String)
   centralIdea!: string;
 
-  @IsNotEmpty()
-  @IsString()
-  @MaxLength(10)
+  @Transform(trimText)
+  @Matches(/^\d{4}-\d{2}-\d{2}$/, {
+    message: 'Story start date must use the YYYY-MM-DD format',
+  })
+  @IsDateString({ strict: true })
   @Field(() => String)
-  basedDate!: string;
+  storyStartDate!: string;
 
-  @IsNotEmpty()
-  @IsString()
-  @MaxLength(2)
-  @IsIn(['es', 'en'])
-  @Field(() => String)
-  language!: 'es' | 'en';
+  @IsEnum(StorativaLanguage)
+  @Field(() => StorativaLanguage)
+  language!: StorativaLanguage;
 
-  @IsNotEmpty()
-  @IsNumber()
-  @IsPositive()
-  @Field(() => Int)
-  status!: number;
+  @IsEnum(StorativaStatus)
+  @Field(() => StorativaStatus, {
+    defaultValue: StorativaStatus.DRAFT,
+  })
+  status!: StorativaStatus;
 
-  @IsNotEmpty()
-  @IsNumber()
+  @IsInt()
   @IsPositive()
   @Field(() => Int)
   timeToComplete!: number;

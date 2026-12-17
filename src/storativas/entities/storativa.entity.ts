@@ -1,6 +1,11 @@
 import { ObjectType, Field, Int, ID } from '@nestjs/graphql';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { Document } from 'mongoose';
+import { Document, Schema as MongooseSchema, Types } from 'mongoose';
+import { z } from 'zod';
+
+import { StorativaLanguage } from '../enums/storativa-language.enum.js';
+import { StorativaStatus } from '../enums/storativa-status.enum.js';
+import { User } from '../../users/entities/user.entity.js';
 
 @ObjectType()
 @Schema({ timestamps: true })
@@ -11,69 +16,91 @@ export class Storativa extends Document {
     return this._id.toHexString();
   }
 
-  // get created date
   @Field(() => Date)
-  get createdAt(): Date {
-    return this.createdAt;
-  }
+  createdAt!: Date;
 
-  // get updated date
   @Field(() => Date)
-  get updatedAt(): Date {
-    return this.updatedAt;
-  }
+  updatedAt!: Date;
 
-  // TODO: userId: mongoId
+  // ownerId
+  @Prop({
+    type: MongooseSchema.Types.ObjectId,
+    ref: User.name,
+    required: true,
+    immutable: true,
+  })
+  ownerId!: Types.ObjectId;
 
   // title: "the long Night"
-  @Prop({ index: true, required: true, trim: true })
+  @Prop({ required: true, trim: true, maxlength: 150 })
   @Field(() => String)
   title!: string;
 
   //author: "Joe Doe"
-  @Prop({ required: true, trim: true })
+  @Prop({ required: true, trim: true, maxLength: 100 })
   @Field(() => String)
   author!: string;
 
   // central Idea "brief, concept, idea, message. etc"
-  @Prop({ required: true, trim: true })
+  @Prop({ required: true, trim: true, maxlength: 2000 })
   @Field(() => String)
   centralIdea!: string;
 
-  // initialBasedDate: starts on: 2015/05/01 YYYY/MM/DD
-  @Prop({ required: true, trim: true })
+  // storyStartDate: starts on: 2015/05/01 YYYY/MM/DD
+  @Prop({
+    type: String,
+    required: true,
+    trim: true,
+    validate: {
+      validator: (value: string) => z.iso.date().safeParse(value).success,
+      message: 'Invalid story start date. Expected YYYY-MM-DD',
+    },
+  })
   @Field(() => String)
-  basedDate!: string;
+  storyStartDate!: string;
 
-  // language es | en
-  @Prop({ type: String, enum: ['es', 'en'], default: 'es', required: true })
-  @Field(() => String)
-  language!: 'es' | 'en';
+  @Prop({
+    type: String,
+    enum: Object.values(StorativaLanguage),
+    default: StorativaLanguage.ES,
+    required: true,
+  })
+  @Field(() => StorativaLanguage)
+  language!: StorativaLanguage;
 
-  // status: {1: pending, 2: active, 3: completed, 4: inactive}
-  @Prop({ required: true })
-  @Field(() => Int)
-  status!: number;
+  @Prop({
+    type: String,
+    enum: Object.values(StorativaStatus),
+    default: StorativaStatus.DRAFT,
+    required: true,
+  })
+  @Field(() => StorativaStatus)
+  status!: StorativaStatus;
 
   //timeToComplete: 120: numberOfDays
   @Prop({ required: true })
   @Field(() => Int)
   timeToComplete!: number;
 
-  // TODO: adaptedPeriods [multiple periods based]
+  /** Catalogs Reference */
+  // TODO: inspirationPeriods [multiple periods based]
 
   // TODO: characters [main, secondary, antagonist, incidental]
 
   // TODO: contextType historical | adapted
 
-  // TODO: genderLabels [novel tale comedy etc..]
+  // TODO: genreLabels [novel tale comedy etc..]
 
-  // TODO: historySize long | medium | short
+  // TODO: storySize long | medium | short
 
+  /** story Content */
   // TODO: chapters [content]
 }
 
 export const StorativaSchema = SchemaFactory.createForClass(Storativa);
 
-// TODO ??? what means this
-// StorativaSchema.index({ userId: 1, createdAt: -1, _id: -1 });
+StorativaSchema.index({
+  ownerId: 1,
+  createdAt: -1,
+  _id: -1,
+});

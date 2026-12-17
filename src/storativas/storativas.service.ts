@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 
@@ -16,40 +20,64 @@ export class StorativasService {
     return new NotFoundException(`Storativa with id: ${id} not found`);
   }
 
-  async create(createStorativaInput: CreateStorativaInput): Promise<Storativa> {
-    return await this.storativaModel.create(createStorativaInput);
+  async create(
+    ownerId: string,
+    createStorativaInput: CreateStorativaInput,
+  ): Promise<Storativa> {
+    return this.storativaModel.create({
+      ...createStorativaInput,
+      ownerId,
+    });
   }
 
-  async findAll(): Promise<Storativa[]> {
-    // TODO by user, paginate, filter
-    return this.storativaModel.find().exec();
+  async findAll(ownerId: string): Promise<Storativa[]> {
+    return this.storativaModel
+      .find({ ownerId })
+      .sort({ createdAt: -1, _id: -1 })
+      .exec();
   }
 
-  async findOne(id: string): Promise<Storativa> {
-    const storativa = await this.storativaModel.findById({ _id: id }).exec();
+  async findOne(ownerId: string, id: string): Promise<Storativa> {
+    const storativa = await this.storativaModel
+      .findOne({ _id: id, ownerId })
+      .exec();
 
     if (!storativa) throw this.idNotFound(id);
+
     return storativa;
   }
 
   async update(
-    id: string,
-    updateStorativaInput: UpdateStorativaInput,
+    ownerId: string,
+    { id, ...changes }: UpdateStorativaInput,
   ): Promise<Storativa> {
+    if (!Object.values(changes).some((value) => value !== undefined)) {
+      throw new BadRequestException('Provide at least one field to update');
+    }
+
     const storativa = await this.storativaModel
-      .findByIdAndUpdate({ _id: id }, updateStorativaInput, {
-        returnDocument: 'after',
-      })
+      .findOneAndUpdate(
+        { _id: id, ownerId },
+        { $set: changes },
+        {
+          returnDocument: 'after',
+          runValidators: true,
+        },
+      )
       .exec();
+
     if (!storativa) throw this.idNotFound(id);
+
     return storativa;
   }
 
-  async remove(id: string): Promise<Storativa> {
+  async remove(ownerId: string, id: string): Promise<Storativa> {
     const storativa = await this.storativaModel
-      .findByIdAndDelete({ _id: id })
+      .findOneAndDelete({ _id: id, ownerId })
       .exec();
+
     if (!storativa) throw this.idNotFound(id);
+
     return storativa;
   }
 }
