@@ -2,7 +2,7 @@ import { ObjectType, Field, ID } from '@nestjs/graphql';
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document, Schema as MongooseSchema } from 'mongoose';
 
-export type Role = 'user' | 'superuser' | 'admin';
+export type Role = 'user' | 'super' | 'admin' | 'premium';
 
 @ObjectType()
 @Schema({ timestamps: true })
@@ -45,12 +45,12 @@ export class User extends Document {
   @Field(() => Boolean)
   emailVerified!: boolean;
 
-  // roles: ['admin', 'superUser', 'user']
+  // roles: ['admin', 'super', 'user', 'premium']
   @Prop({
     type: [String],
     required: true,
     default: ['user'],
-    enum: ['user', 'superuser', 'admin'],
+    enum: ['user', 'super', 'admin', 'premium'],
   })
   @Field(() => [String])
   roles!: Role[];

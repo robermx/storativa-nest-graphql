@@ -1,0 +1,90 @@
+{
+  "data": {
+    "catalogs": [
+      {
+        "type": "character",
+        "items": [
+          {
+            "key": "main",
+            "labels": {
+              "es": "Principal",
+              "en": "Main"
+            },
+            "order": 1
+          },
+          {
+            "key": "secondary",
+            "labels": {
+              "es": "Secundario",
+              "en": "Secondary"
+            },
+            "order": 2
+          }
+        ]
+      },
+      {
+        "type": "context",
+        "items": [
+          {
+            "key": "historic",
+            "labels": {
+              "es": "Histórico",
+              "en": "Historic"
+            },
+            "order": 1
+          },
+          {
+            "key": "adapted",
+            "labels": {
+              "es": "Adaptado",
+              "en": "Adapted"
+            },
+            "order": 2
+          }
+        ]
+      },
+      {
+        "type": "genre",
+        "items": [
+          {
+            "key": "novel",
+            "labels": {
+              "es": "Novela",
+              "en": "Novel"
+            },
+            "order": 1
+          },
+          {
+            "key": "tale",
+            "labels": {
+              "es": "Cuento",
+              "en": "Tale"
+            },
+            "order": 2
+          }
+        ]
+      },
+      {
+        "type": "story-size",
+        "items": [
+          {
+            "key": "short",
+            "labels": {
+              "es": "Corto",
+              "en": "Short"
+            },
+            "order": 1
+          },
+          {
+            "key": "medium",
+            "labels": {
+              "es": "Medio",
+              "en": "Medium"
+            },
+            "order": 2
+          }
+        ]
+      }
+    ]
+  }
+}

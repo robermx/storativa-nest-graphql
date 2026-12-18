@@ -54,17 +54,36 @@ type PaginatedStorativasResponse {
   hasPreviousPage: Boolean!
 }
 
+type CatalogLabels {
+  es: String!
+  en: String!
+}
+
+type CatalogItem {
+  type: String!
+  key: String!
+  labels: CatalogLabels!
+  order: Int!
+}
+
+type CatalogGroupResponse {
+  type: String!
+  items: [CatalogItem!]!
+}
+
 type Query {
   ownerStorativas(page: Int! = 1, limit: Int! = 5, title: String): PaginatedStorativasResponse!
   ownerStorativa(id: ID!): Storativa!
   users(roles: [ValidRoles!] = []): [User!]!
   user(id: ID!): User!
+  catalogs: [CatalogGroupResponse!]!
 }
 
 enum ValidRoles {
   user
   super
   admin
+  premium
 }
 
 type Mutation {

@@ -82,9 +82,9 @@ export class Storativa extends Document {
   @Field(() => Int)
   timeToComplete!: number;
 
-  /** Catalogs Reference */
   // TODO: inspirationPeriods [multiple periods based]
-
+  
+  /** Catalogs Reference */
   // TODO: characters [main, secondary, antagonist, incidental]
 
   // TODO: contextType historical | adapted

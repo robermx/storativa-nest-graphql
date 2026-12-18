@@ -16,6 +16,7 @@ import { zodValidationSchema } from './config/zod.validation.js';
 import { UsersModule } from './users/users.module.js';
 import { AppThrottlerGuard } from './auth/guards/app-throttler.guard.js';
 import { accountEmail } from './auth/helpers/account-email.js';
+import { CatalogsModule } from './catalogs/catalogs.module.js';
 
 @Module({
   imports: [
@@ -91,6 +92,7 @@ import { accountEmail } from './auth/helpers/account-email.js';
     StorativasModule,
     UsersModule,
     AuthModule,
+    CatalogsModule,
   ],
   controllers: [],
   providers: [{ provide: APP_GUARD, useClass: AppThrottlerGuard }],

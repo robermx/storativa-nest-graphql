@@ -6,7 +6,7 @@ import {
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 
-import { PaginationArgs } from '../common/dto/args/pagination.args.js';
+import { PaginationArgs } from '../common/dto/index.js';
 import { normalizeSearchRegex } from '../common/helpers/normalize-search-regex.js';
 import { Storativa } from './entities/storativa.entity.js';
 import {
