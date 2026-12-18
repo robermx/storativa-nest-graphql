@@ -1,5 +1,12 @@
 # Changelog
 
+# [1.2.0](https://github.com/robermx/storativa-nest-graphql/compare/v1.1.0...v1.2.0) (2026-12-18)
+
+### Features
+
+* authorization module is now available ([0b6bb22](https://github.com/robermx/storativa-nest-graphql/commit/0b6bb22482b4c4f129298416f6f63253856014b2))
+* catalogs resource incorporated ([566e180](https://github.com/robermx/storativa-nest-graphql/commit/566e180a59cd8f13e0b8db6b773b00999f2dd2d2))
+
 # [1.1.0](https://github.com/robermx/storativa-nest-graphql/compare/v1.0.0...v1.1.0) (2026-12-18)
 
 ### Bug Fixes
