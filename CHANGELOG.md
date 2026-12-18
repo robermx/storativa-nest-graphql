@@ -1,5 +1,15 @@
 # Changelog
 
+# [1.1.0](https://github.com/robermx/storativa-nest-graphql/compare/v1.0.0...v1.1.0) (2026-12-18)
+
+### Bug Fixes
+
+* storativas crud module adapted ([629f4cf](https://github.com/robermx/storativa-nest-graphql/commit/629f4cf83c5d355952a5c690c49e1d1b7a2eb96a))
+
+### Features
+
+* filter and pagination added ([35684fa](https://github.com/robermx/storativa-nest-graphql/commit/35684fa465655e6d4ac48e99eba5252c33c7b43c))
+
 # [1.0.0](https://github.com/robermx/storativa-nest-graphql/compare/v0.4.0...v1.0.0) (2026-12-16)
 
 ### Features
