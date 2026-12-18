@@ -19,6 +19,22 @@
               "en": "Secondary"
             },
             "order": 2
+          },
+          {
+            "key": "antagonist",
+            "labels": {
+              "es": "Antagonista",
+              "en": "Antagonist"
+            },
+            "order": 3
+          },
+          {
+            "key": "incidental",
+            "labels": {
+              "es": "Incidental",
+              "en": "Incidental"
+            },
+            "order": 4
           }
         ]
       },
@@ -61,6 +77,62 @@
               "en": "Tale"
             },
             "order": 2
+          },
+          {
+            "key": "fantasy",
+            "labels": {
+              "es": "Fantasía",
+              "en": "Fantasy"
+            },
+            "order": 3
+          },
+          {
+            "key": "science-fiction",
+            "labels": {
+              "es": "Ciencia ficción",
+              "en": "Science fiction"
+            },
+            "order": 4
+          },
+          {
+            "key": "romance",
+            "labels": {
+              "es": "Romance",
+              "en": "Romance"
+            },
+            "order": 5
+          },
+          {
+            "key": "mystery",
+            "labels": {
+              "es": "Misterio",
+              "en": "Mystery"
+            },
+            "order": 6
+          },
+          {
+            "key": "thriller",
+            "labels": {
+              "es": "Suspenso",
+              "en": "Thriller"
+            },
+            "order": 7
+          },
+          {
+            "key": "horror",
+            "labels": {
+              "es": "Terror",
+              "en": "Horror"
+            },
+            "order": 8
+          },
+          {
+            "key": "adventure",
+            "labels": {
+              "es": "Aventura",
+              "en": "Adventure"
+            },
+            "order": 9
           }
         ]
       },
@@ -82,6 +154,14 @@
               "en": "Medium"
             },
             "order": 2
+          },
+          {
+            "key": "long",
+            "labels": {
+              "es": "Largo",
+              "en": "Long"
+            },
+            "order": 3
           }
         ]
       }
