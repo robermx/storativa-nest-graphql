@@ -6,8 +6,15 @@ import {
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 
+import { PaginationArgs } from '../common/dto/args/pagination.args.js';
+import { normalizeSearchRegex } from '../common/helpers/normalize-search-regex.js';
 import { Storativa } from './entities/storativa.entity.js';
-import { CreateStorativaInput, UpdateStorativaInput } from './dto/index.js';
+import {
+  CreateStorativaInput,
+  UpdateStorativaInput,
+  PaginatedStorativasResponse,
+  StorativaFilterArgs,
+} from './dto/index.js';
 
 @Injectable()
 export class StorativasService {
@@ -30,14 +37,47 @@ export class StorativasService {
     });
   }
 
-  async findAll(ownerId: string): Promise<Storativa[]> {
-    return this.storativaModel
-      .find({ ownerId })
-      .sort({ createdAt: -1, _id: -1 })
-      .exec();
+  async findAllByOwner(
+    ownerId: string,
+    { page, limit }: PaginationArgs,
+    { title }: StorativaFilterArgs,
+  ): Promise<PaginatedStorativasResponse> {
+    const searchTitle = normalizeSearchRegex(title ?? '');
+
+    const filter = {
+      ownerId,
+      ...(searchTitle && {
+        title: { $regex: searchTitle, $options: 'i' },
+      }),
+    };
+
+    const skip = (page - 1) * limit;
+
+    const [items, total] = await Promise.all([
+      this.storativaModel
+        .find(filter)
+        .sort({ createdAt: -1, _id: -1 })
+        .skip(skip)
+        .limit(limit)
+        .exec(),
+
+      this.storativaModel.countDocuments(filter).exec(),
+    ]);
+
+    const totalPages = Math.ceil(total / limit);
+
+    return {
+      items,
+      total,
+      page,
+      limit,
+      totalPages,
+      hasNextPage: page < totalPages,
+      hasPreviousPage: page > 1 && totalPages > 0,
+    };
   }
 
-  async findOne(ownerId: string, id: string): Promise<Storativa> {
+  async findOneByOwner(ownerId: string, id: string): Promise<Storativa> {
     const storativa = await this.storativaModel
       .findOne({ _id: id, ownerId })
       .exec();

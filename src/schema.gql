@@ -44,9 +44,19 @@ enum StorativaStatus {
   ARCHIVED
 }
 
+type PaginatedStorativasResponse {
+  items: [Storativa!]!
+  total: Int!
+  page: Int!
+  limit: Int!
+  totalPages: Int!
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+}
+
 type Query {
-  storativas: [Storativa!]!
-  storativa(id: ID!): Storativa!
+  ownerStorativas(page: Int! = 1, limit: Int! = 5, title: String): PaginatedStorativasResponse!
+  ownerStorativa(id: ID!): Storativa!
   users(roles: [ValidRoles!] = []): [User!]!
   user(id: ID!): User!
 }
