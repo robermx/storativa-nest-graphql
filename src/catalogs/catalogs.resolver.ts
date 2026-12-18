@@ -1,9 +1,11 @@
-import { Authenticate } from '@nestjs/authentication';
 import { Query, Resolver } from '@nestjs/graphql';
+import { Authenticate } from '@nestjs/authentication';
+import { Can } from '@nestjs/authorization';
 
 import { CatalogsService } from './catalogs.service.js';
 import { CatalogGroupResponse } from './dto/index.js';
 
+@Can.Anyone()
 @Resolver()
 @Authenticate({ verifiedEmail: true })
 export class CatalogsResolver {

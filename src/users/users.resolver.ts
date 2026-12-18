@@ -1,11 +1,11 @@
 import { Resolver, Query, Mutation, Args, ID } from '@nestjs/graphql';
 import { ParseObjectIdPipe } from '@nestjs/mongoose';
-import { Authenticate } from '@nestjs/authentication';
+import { Authenticate, CurrentUser } from '@nestjs/authentication';
+import { Can } from '@nestjs/authorization';
 
-import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
-import { ValidRoles } from '../auth/enums/valid-roles.enum.js';
 import { UsersService } from './users.service.js';
 import { User } from './entities/user.entity.js';
+import { UsersPolicy } from './policies/users.policy.js';
 import { ValidRolesArgs } from './dto/index.js';
 
 @Resolver(() => User)
@@ -13,36 +13,25 @@ import { ValidRolesArgs } from './dto/index.js';
 export class UsersResolver {
   constructor(private readonly usersService: UsersService) {}
 
-  // @Mutation(() => User)
-  // createUser(@Args('createUserInput') createUserInput: CreateUserInput) {
-  //   return this.usersService.create(createUserInput);
-  // }
-
+  @Can(UsersPolicy, 'list')
   @Query(() => [User], { name: 'users' })
-  findAll(
-    @Args() validRoles: ValidRolesArgs,
-    @CurrentUser([ValidRoles.admin, ValidRoles.super]) _user: User,
-  ): Promise<User[]> {
+  findAll(@Args() validRoles: ValidRolesArgs): Promise<User[]> {
     return this.usersService.findAll(validRoles.roles);
   }
 
+  @Can(UsersPolicy, 'view')
   @Query(() => User, { name: 'user' })
   findOne(
     @Args('id', { type: () => ID }, ParseObjectIdPipe) id: string,
-    @CurrentUser([ValidRoles.admin, ValidRoles.super]) _user: User,
   ): Promise<User> {
     return this.usersService.findOneById(id);
   }
 
-  // @Mutation(() => User)
-  // updateUser(@Args('updateUserInput') updateUserInput: UpdateUserInput) {
-  //   return this.usersService.update(updateUserInput.id, updateUserInput);
-  // }
-
+  @Can(UsersPolicy, 'block')
   @Mutation(() => User)
   blockUser(
     @Args('id', { type: () => ID }, ParseObjectIdPipe) id: string,
-    @CurrentUser([ValidRoles.admin]) currentUser: User,
+    @CurrentUser() currentUser: User,
   ): Promise<User> {
     return this.usersService.block(id, currentUser);
   }

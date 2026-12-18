@@ -46,7 +46,7 @@ MongoDB stores SHA-256 hashes of single-use tokens in `auth_email_tokens`. The A
 
 ## Technology
 
-- Node.js 24 and pnpm 12.10.1
+- Node.js 26 and pnpm 12.30.1
 - NestJS 12, Apollo, GraphQL, TypeScript, and Mongoose
 - MongoDB 9.0.2
 

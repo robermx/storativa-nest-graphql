@@ -3,6 +3,7 @@ import { Module } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthenticationModule } from '@nestjs/authentication';
+import { AuthorizationModule } from '@nestjs/authorization';
 import { ThrottlerModule, minutes, normalizeIp } from '@nestjs/throttler';
 import { GraphQLModule } from '@nestjs/graphql';
 import { MongooseModule } from '@nestjs/mongoose';
@@ -57,6 +58,7 @@ import { CatalogsModule } from './catalogs/catalogs.module.js';
         },
       }),
     }),
+    AuthorizationModule.forRoot(),
     ThrottlerModule.forRoot([
       { name: 'default', ttl: minutes(1), limit: 100 },
       {

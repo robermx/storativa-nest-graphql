@@ -21,6 +21,7 @@ import {
   SessionService,
   SignInService,
 } from '@nestjs/authentication';
+import { Can } from '@nestjs/authorization';
 
 import { User } from '../users/entities/user.entity.js';
 import { UsersService } from '../users/users.service.js';
@@ -34,6 +35,7 @@ import {
   ChangePasswordInput,
 } from './dto/index.js';
 
+@Can.Anyone()
 @Controller('auth')
 export class AuthController {
   constructor(

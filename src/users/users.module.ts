@@ -1,11 +1,13 @@
 import { Module } from '@nestjs/common';
+import { MongooseModule } from '@nestjs/mongoose';
+
 import { UsersService } from './users.service.js';
 import { UsersResolver } from './users.resolver.js';
-import { MongooseModule } from '@nestjs/mongoose';
 import { User, UserSchema } from './entities/user.entity.js';
+import { UsersPolicy } from './policies/users.policy.js';
 
 @Module({
-  providers: [UsersResolver, UsersService],
+  providers: [UsersResolver, UsersService, UsersPolicy],
   imports: [
     MongooseModule.forFeature([
       {
@@ -14,9 +16,6 @@ import { User, UserSchema } from './entities/user.entity.js';
       },
     ]),
   ],
-  exports: [
-    // MongooseModule
-    UsersService,
-  ],
+  exports: [UsersService],
 })
 export class UsersModule {}

@@ -1,6 +1,7 @@
 import { Resolver, Query, Mutation, Args, ID } from '@nestjs/graphql';
 import { ParseObjectIdPipe } from '@nestjs/mongoose';
 import { Authenticate, CurrentUser } from '@nestjs/authentication';
+import { Can } from '@nestjs/authorization';
 
 import { StorativasService } from './storativas.service.js';
 import { Storativa } from './entities/storativa.entity.js';
@@ -11,6 +12,7 @@ import {
   StorativaFilterArgs,
 } from './dto/index.js';
 
+@Can.Anyone()
 @Resolver(() => Storativa)
 @Authenticate({ verifiedEmail: true })
 export class StorativasResolver {
